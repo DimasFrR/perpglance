@@ -19,6 +19,23 @@ bukti (tx hash, explorer, saldo sebelum/sesudah) di-embed saat build ke konstant
 API key / kode signing (dites: tanpa 64-hex, tanpa `ethers`/`privateKey`/
 `signTransaction`, tanpa endpoint `/exchange`).
 
+**Update 24 Nov ~13:52 WIB — deposit SUDAH dieksekusi, tapi HyperCore tidak
+pernah mengkreditnya.** User mendanai dompet dari wallet utamanya (20,0 test
+USDC + ~0,154 test HYPE, terverifikasi on-chain). Approve
+`0x00a810d3…a2ee1` + deposit 19 USDC ke perps
+`0x5ef8502d…d00e2` (blok 70455887, status 1) berhasil di HyperEVM; aksi
+CoreWriter ter-decode benar (action 13 Send asset, EVM→perps, 19 USDC, user
+benar). Namun `clearinghouseState` tetap `accountValue 0.0` dan spot kosong
+setelah 15+ menit / 600+ blok — tidak ada order ditempatkan (funding gate
+menahan). 19 test USDC kini di escrow bridge; saldo EVM tersisa USDC 1,0 +
+HYPE ~0,154. Teori "evmContract hilang dari spotMeta" sudah dicek dan
+GUGUR (spotMeta mainnet juga tidak punya key itu). Penyebab di level testnet
+belum diketahui. Opsi: (A) tunggu & cek lagi, lalu `day3_trade.py --full`
+bila kredit mendarat; (B) user trade manual di aplikasi testnet dan serahkan
+resi ke agen; (C) submit mode CONTOH jujur 29 Nov. Detail lengkap:
+`hidden_files/day3-real-close-evidence.md` (bagian SECOND RUN) +
+`hidden_files/day3-real-close.json`.
+
 **Cara membuka blokir dana (butuh manusia, ~5 menit di browser):** (1) klaim 20 test
 USDC di faucet.circle.com → network HyperEVM Testnet → paste alamat dompet
 `0x7C845607FAf4eBB08a469DfF3E6C65455Ac88076` → selesaikan captcha; (2) klaim test
