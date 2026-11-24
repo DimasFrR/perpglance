@@ -3,7 +3,7 @@
 Jarak ke likuidasi selalu terlihat di lensa G2; posisi **testnet** bisa ditutup dari lensa.
 Satu angka besar, satu status kata, tiga aksi. Lensa diam saat aman.
 
-## Status — Day 3, Selasa 25 Nov 2026 ✅ (mode CONTOH — bukti tutup nyata belum ada)
+## Status — Day 3, Selasa 24 Nov 2026 ✅ (mode CONTOH — bukti tutup nyata belum ada)
 
 Integrasi bukti tutup posisi testnet nyata selesai — tapi agen on-chain paralel
 **tidak bisa** mendaratkan bukti (`hidden_files/day3-real-close.json` mendarat
@@ -18,6 +18,18 @@ bukti (tx hash, explorer, saldo sebelum/sesudah) di-embed saat build ke konstant
 "ditutup") + log harness. Halaman tetap satu file statis, tanpa private key /
 API key / kode signing (dites: tanpa 64-hex, tanpa `ethers`/`privateKey`/
 `signTransaction`, tanpa endpoint `/exchange`).
+
+**Cara membuka blokir dana (butuh manusia, ~5 menit di browser):** (1) klaim 20 test
+USDC di faucet.circle.com → network HyperEVM Testnet → paste alamat dompet
+`0x7C845607FAf4eBB08a469DfF3E6C65455Ac88076` → selesaikan captcha; (2) klaim test
+HYPE untuk gas di faucet.zalalena.com/hyperliquid (captcha saja); (3) beri tahu
+agen — agen lalu menjalankan `hidden_files/day3/day3_deposit.py --amount 19`
+(deposit 19 USDC ke perps; 1 USDC fee deposit pertama) dan
+`hidden_files/day3/day3_trade.py --full` (buka HYPE long ~$10, 3x, lalu tutup
+via reduce-only, verifikasi). Kedua skrip sudah dry-run `--check` dan siap;
+skrip trade menolak berdagang selama saldo $0. Alternatif (biaya uang asli,
+TIDAK disarankan): deposit ≥5 USDC di Hyperliquid mainnet dengan dompet yang
+sama, lalu claimDrip membayar 1.000 mock USDC.
 
 Yang baru di Day 3:
 - Konstanta `REAL_CLOSE` (penanda `__REAL_CLOSE_BEGIN__`/`__END__`) + helper
