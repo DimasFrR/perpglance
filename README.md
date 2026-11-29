@@ -3,6 +3,8 @@
 Jarak ke likuidasi selalu terlihat di lensa G2; posisi **testnet** bisa ditutup dari lensa.
 Satu angka besar, satu status kata, tiga aksi. Lensa diam saat aman.
 
+Pre-existing work (before build week, 23 Nov 2026): only the concept document (4 concepts delivered 17 Nov; PerpGlance chosen 18 Nov) and the hackathon registration. No code existed before 23 Nov — index.html, the test harness, and the Hyperliquid testnet integration were all written during build week, 23–25 Nov 2026.
+
 ## Status — Day 3, Selasa 24 Nov 2026 ✅ (mode CONTOH — bukti tutup nyata belum ada)
 
 Integrasi bukti tutup posisi testnet nyata selesai — tapi agen on-chain paralel
