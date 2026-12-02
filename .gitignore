@@ -1,0 +1,6 @@
+agent-state/
+agent/hedera/node_modules/
+*.log
+.env
+__pycache__/
+*.pyc
